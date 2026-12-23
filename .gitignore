@@ -1,0 +1,44 @@
+# .NET / Visual Studio
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# Rider / JetBrains
+.idea/
+
+# VS Code
+.vscode/
+
+# Python (ml/ training environment)
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.ipynb_checkpoints/
+
+# Datasets and trained models (never commit raw data or large binaries)
+/ml/data/
+/ml/datasets/
+*.onnx
+*.pt
+*.pth
+*.h5
+*.ckpt
+
+# Local app data / secrets
+*.local.json
+appsettings.Local.json
+*.db
+*.sqlite
+.env
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Temporary / working notes (kept local only, never published)
+/notes/
+/.claude/
+*.scratch.*
