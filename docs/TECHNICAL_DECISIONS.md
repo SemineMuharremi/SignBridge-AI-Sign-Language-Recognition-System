@@ -1,11 +1,12 @@
 # SignBridge AI — Technical Decisions
 
-Status: Phase 0. Facts below are based on published package/registry
-information gathered during research on 2026-12-24 and have **not** been
-independently verified against an installed toolchain — the development
-machine currently has no .NET SDK or Visual Studio installed at all. Exact
-version numbers must be re-checked on NuGet/official sources at
-implementation time rather than trusted as pinned here.
+Status: Phase 0. Most facts below are based on published package/registry
+information gathered during research on 2026-12-24. The .NET 10 SDK has
+since been installed and verified on the development machine (section 1);
+all other package compatibility claims (ONNX Runtime, OpenCvSharp5,
+Microsoft.Data.Sqlite) remain unverified against an actual restored
+project and should be re-checked on NuGet at implementation time rather
+than trusted as pinned here.
 
 ## 1. C# + .NET 10 (LTS) + WPF
 
@@ -15,15 +16,18 @@ the project brief.
 **Verified:** .NET 10 is a real, released LTS version (released November
 2025; exact end-of-support date reported inconsistently across sources as
 either Nov 10 or Nov 14, 2028 — confirm on the official .NET support
-policy page before citing a specific date publicly). WPF ships as part of
-the Windows Desktop runtime (`Microsoft.WindowsDesktop.App`) alongside
-every .NET release since .NET Core 3, and nothing found contradicts this
-continuing for .NET 10.
+policy page before citing a specific date publicly). The .NET 10 SDK
+(10.0.405) was installed on the development machine via the official
+`winget` package `Microsoft.DotNet.SDK.10` and confirmed with
+`dotnet --info`: it reports `Microsoft.WindowsDesktop.App 10.0.16`
+installed alongside the ASP.NET Core and base runtimes, confirming WPF
+support on .NET 10 on this machine (Windows 11, build 10.0.26300) is real,
+not assumed.
 
-**Not independently verified:** a .NET-10-specific WPF release note was not
-found in this research; minimum Windows build requirements for a .NET 10
-WPF app were not confirmed. Both should be confirmed once the SDK is
-actually installed.
+**Not independently verified:** the exact minimum supported Windows build
+for a published/deployed .NET 10 WPF app (as opposed to running on this
+development machine's Windows 11 10.0.26300) was not confirmed from
+Microsoft's official documentation.
 
 **Alternatives considered:** .NET Framework (rejected — legacy, no longer
 the Microsoft-recommended target, worse ONNX Runtime/OpenCvSharp package
@@ -190,9 +194,12 @@ in C#/.NET for this kind of model.
 
 ## 8. Known unresolved items carried forward from this phase
 
-- No .NET SDK is installed on the development machine yet; all
-  compatibility claims above are from published package metadata, not
-  from a working local build.
+- The .NET 10 SDK (10.0.405) is now installed and verified on the
+  development machine, confirming WPF availability on .NET 10 (section 1).
+  ONNX Runtime, OpenCvSharp5, and Microsoft.Data.Sqlite compatibility
+  claims are still from published package metadata only, not from an
+  actual restored/built project — this remains open until Phase 1 creates
+  the project skeleton.
 - Exact current NuGet package versions for every dependency listed above
   should be re-checked at the time code is actually written, not assumed
   from this document.

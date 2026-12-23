@@ -23,10 +23,12 @@ repository initialized with the verified project identity.
   asserted as fact.
 - User has reviewed and approved this phase before Phase 1 begins.
 
-**Known unresolved items exiting this phase:** no .NET SDK installed on
-the dev machine; dataset licenses not confirmed first-hand; MediaPipe
-ONNX model redistribution terms not confirmed; GitHub repository
-existence/access not confirmed (initial fetch returned 404).
+**Known unresolved items exiting this phase:** dataset licenses not
+confirmed first-hand; MediaPipe ONNX model redistribution terms not
+confirmed. (Resolved during this phase: the .NET 10 SDK is now installed
+and verified, including WPF support via `Microsoft.WindowsDesktop.App`;
+the official GitHub repository is public, accessible, and holds this
+phase's commit.)
 
 ## Phase 1 — Development Environment and Project Skeleton
 
@@ -126,18 +128,38 @@ evidence-based decision on whether word recognition is feasible within
 this project's scope and resources, what vocabulary size is realistic,
 and what dataset(s) would be used — before any training code is written.
 
-## Phase 6 — Text Construction and Application Polish
+## Phase 6 — Sentence Construction, Performance Optimization, and Final Evaluation
 
-**Scope:** Improve the Text Construction Service (debouncing, letter/word
-boundary handling), finalize UI/UX, add configuration (camera selection,
-confidence thresholds), add SQLite-backed history if justified by then,
-and write user-facing documentation covering the system's actual
-capabilities and limitations.
+**Scope:** Extend the Text Construction Service from letter/word buffering
+into basic sentence-level text assembly (accumulating recognized
+letters/words into readable sentences with debouncing and letter/word
+boundary handling) — explicitly scoped as text assembly, not grammatical
+ASL-to-English translation, per the limitation stated in
+[README.md](../README.md). Profile and optimize the end-to-end pipeline
+(capture → landmark extraction → inference → UI) for real-time responsiveness
+on typical consumer hardware, addressing any bottlenecks identified in
+Phases 2–5's measured frame rates. Run a final, comprehensive evaluation
+of all recognition engines (static, temporal, word, as applicable) using
+the signer/session-aware methodology established in
+[DATASET_PLAN.md](DATASET_PLAN.md). Finalize UI/UX, add configuration
+(camera selection, confidence thresholds), add SQLite-backed history if
+justified by then, and write user-facing documentation covering the
+system's actual capabilities and limitations.
 
 **Depends on:** Phase 3 (minimum) through Phase 5 (if word recognition is
 pursued).
 
 **Completion criteria:**
+- Recognized letters/words are assembled into a readable running sentence
+  buffer in the UI, with the UI explicitly disclosing that this is text
+  assembly, not grammatical ASL translation.
+- A documented before/after performance measurement (frame rate and/or
+  end-to-end recognition latency) on the actual development hardware,
+  showing the effect of whatever optimization was applied — not just a
+  claim that it "feels faster."
+- A final evaluation report covering every recognition engine built,
+  with cross-signer/session accuracy numbers, not just training-set
+  performance.
 - A user unfamiliar with the project can follow the README to set up and
   run the application.
 - The UI clearly states supported vocabulary and known limitations

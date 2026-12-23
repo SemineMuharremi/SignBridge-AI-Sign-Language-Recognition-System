@@ -61,13 +61,15 @@ documentation.
 
 ## Development environment status
 
-As of this phase, the development machine has **no .NET SDK and no Visual
-Studio installed**. .NET 10 SDK installation and environment verification is
-a Phase 1 prerequisite and has not yet been completed. Claims in this
-documentation about package versions and compatibility are based on
-published package/registry information at the time of writing and must be
-re-verified against the actually installed SDK/toolchain before any code is
-written.
+The .NET 10 SDK (10.0.405) is installed and verified on the development
+machine, via the official `winget` package `Microsoft.DotNet.SDK.10`;
+`dotnet --info` confirms `Microsoft.WindowsDesktop.App 10.0.16` (WPF
+support) is present. No Visual Studio IDE is installed — the SDK/CLI is
+sufficient for the command-line build/test workflow used so far. Other
+package compatibility claims in this documentation (ONNX Runtime,
+OpenCvSharp5, Microsoft.Data.Sqlite) are still based on published
+package/registry information only and must be re-verified against an
+actual restored project once the Phase 1 solution skeleton exists.
 
 ## License
 
