@@ -27,6 +27,10 @@ venv/
 *.h5
 *.ckpt
 
+# Downloaded third-party ONNX model files and their vendor docs — re-downloaded
+# per README.md "Required model files", never committed here.
+/models/
+
 # Local app data / secrets
 *.local.json
 appsettings.Local.json

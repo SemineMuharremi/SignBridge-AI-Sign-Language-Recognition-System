@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\SignBridgeAI.Vision\SignBridgeAI.Vision.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="OpenCvSharp5" Version="5.1.0.20261220" />
+    <PackageReference Include="OpenCvSharp5.runtime.win" Version="5.1.0.20261220" />
+    <PackageReference Include="OpenCvSharp5.WpfExtensions" Version="5.1.0.20261220" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+</Project>

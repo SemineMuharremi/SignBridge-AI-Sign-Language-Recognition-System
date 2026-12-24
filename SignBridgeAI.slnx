@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SignBridgeAI.App/SignBridgeAI.App.csproj" />
+    <Project Path="src/SignBridgeAI.Vision/SignBridgeAI.Vision.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SignBridgeAI.Vision.Tests/SignBridgeAI.Vision.Tests.csproj" />
+  </Folder>
+</Solution>

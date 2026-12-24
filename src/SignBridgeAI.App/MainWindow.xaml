@@ -1,0 +1,51 @@
+﻿<Window x:Class="SignBridgeAI.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SignBridgeAI.App"
+        mc:Ignorable="d"
+        Title="SignBridge AI — Phase 1: Camera and Hand Detection" Height="640" Width="900"
+        Closing="Window_Closing">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" BorderBrush="Gray" BorderThickness="1" Background="Black">
+            <Grid>
+                <Image x:Name="CameraImage" Stretch="Uniform" />
+                <TextBlock x:Name="NoHandOverlayText"
+                           Text="No hand detected"
+                           Foreground="Orange" FontSize="16" FontWeight="Bold"
+                           HorizontalAlignment="Center" VerticalAlignment="Top"
+                           Margin="0,8,0,0" Visibility="Collapsed" />
+                <TextBlock x:Name="CameraUnavailableText"
+                           Text="Camera unavailable"
+                           Foreground="Red" FontSize="20" FontWeight="Bold"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Visibility="Collapsed" TextWrapping="Wrap" MaxWidth="500" TextAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,10,0,0">
+            <Button x:Name="StartButton" Content="Start Camera" Width="120" Height="30" Click="StartButton_Click" />
+            <Button x:Name="StopButton" Content="Stop Camera" Width="120" Height="30" Margin="10,0,0,0" Click="StopButton_Click" IsEnabled="False" />
+        </StackPanel>
+
+        <Grid Grid.Row="2" Margin="0,8,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" x:Name="StatusText" Text="Stopped" FontWeight="Bold" />
+            <TextBlock Grid.Column="1" x:Name="FpsText" Text="FPS: —" />
+            <TextBlock Grid.Column="2" x:Name="LatencyText" Text="Detection: — ms" />
+            <TextBlock Grid.Column="3" x:Name="HandCountText" Text="Hands: 0" />
+        </Grid>
+    </Grid>
+</Window>
